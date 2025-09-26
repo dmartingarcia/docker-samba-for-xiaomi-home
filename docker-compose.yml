@@ -1,0 +1,17 @@
+services:
+  samba:
+    hostname: dockersamba
+    build:
+      context: .
+      args:
+        SMB_USER: smbuser
+        SMB_PASS: smbpassword
+    environment:
+      - SMB_USER=smbuser
+      - SMB_PASS=smbpassword
+    ports:
+      - "445:445"
+      - "139:139"
+    volumes:
+      - ./smb-data:/smb
+    restart: unless-stopped
